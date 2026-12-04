@@ -18,6 +18,8 @@ ENTRY = (
 
 
 def main():
+    if not 1 <= len(ENTRY) <= 280:
+        raise SystemExit("entry must be 1-280 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
